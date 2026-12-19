@@ -1,0 +1,52 @@
+name: Feature or tool request
+description: Suggest a new tool or an improvement to an existing one.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before opening a request, please search existing issues and check [docs/roadmap.md](../blob/main/docs/roadmap.md).
+        If you plan to build it yourself, say so below so others do not duplicate the work.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of request is this?
+      options:
+        - A new tool
+        - An improvement to an existing tool
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: Describe the task you are trying to do and why current options are not enough.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should it work? Inputs, outputs, options.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: It can run entirely in the browser, without a server or external API.
+          required: true
+        - label: It does not duplicate an existing tool.
+          required: true
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to build it?
+      options:
+        - Yes, I would like to work on it
+        - Maybe, with some guidance
+        - No, I am only suggesting it
+    validations:
+      required: true

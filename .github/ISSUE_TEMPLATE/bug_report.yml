@@ -1,0 +1,52 @@
+name: Bug report
+description: Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please **do not paste private or sensitive data**: reduce your input to a small example that still shows the problem.
+        For security vulnerabilities, follow [SECURITY.md](../blob/main/SECURITY.md) instead of opening an issue.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Which tool is affected?
+      placeholder: JSON Formatter
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do? Include the input you used if possible.
+      placeholder: |
+        1. Open the JSON Formatter
+        2. Paste `{"a": 1,}`
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: Firefox 140 on Ubuntu 24.04
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
