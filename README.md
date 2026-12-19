@@ -1,5 +1,8 @@
 # DevBox
 
+[![CI](https://github.com/EdoDevvv/devbox/actions/workflows/ci.yml/badge.svg)](https://github.com/EdoDevvv/devbox/actions/workflows/ci.yml)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/EdoDevvv/devbox?quickstart=1)
+
 DevBox is a free, open-source collection of developer utilities that run entirely in your browser. There is no backend, no account and no tracking: whatever you paste into a tool is processed on your device and never uploaded.
 
 The project starts with one carefully built tool and is designed to grow through community contributions. Each tool is a self-contained module, so adding one does not require touching the rest of the application.
@@ -28,6 +31,12 @@ Ideas for future tools are listed in the [roadmap](docs/roadmap.md). They are su
 - Only preferences such as the theme or indentation are saved, in your browser's local storage. Tool input is never stored.
 
 ## Getting started
+
+### In your browser
+
+Click **Open in GitHub Codespaces** above. You get a cloud development environment with Node.js, GitHub CLI, all dependencies and GitHub Copilot already installed. Run `npm run dev` in the terminal and the app opens in a preview tab. See [Contribute from your browser](CONTRIBUTING.md#contribute-from-your-browser-no-installation) for the full workflow.
+
+### On your computer
 
 You need [Node.js](https://nodejs.org/) 22.12 or newer (the version in `.nvmrc` is used in CI) and npm.
 

@@ -1,0 +1,45 @@
+name: Dev container
+
+# Builds the Codespaces / Dev Container configuration and runs every project
+# check inside it, so contributors working from the browser get a working setup.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/devcontainer.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+  pull_request:
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/devcontainer.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.nvmrc'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify dev container
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+
+      - name: Build the container and run checks inside it
+        uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            set -e
+            echo "Node $(node --version), npm $(npm --version)"
+            gh --version | head -n 1
+            test "$(node -p 'process.versions.node.split(".")[0]')" = "$(cat .nvmrc)"
+            test -d node_modules
+            npm run check

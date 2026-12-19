@@ -8,6 +8,12 @@ When you open a pull request, add a short line under **Unreleased** describing y
 
 ## [Unreleased]
 
+### Added
+
+- Dev container configuration for GitHub Codespaces, with GitHub CLI, automatic dependency installation, Vite port forwarding and GitHub Copilot extensions.
+- Instructions for contributing entirely from the browser.
+- CI workflow that builds the dev container and runs all checks inside it.
+
 ## [0.1.0] - Not yet released
 
 Initial version.
