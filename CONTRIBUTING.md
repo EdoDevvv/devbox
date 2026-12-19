@@ -7,10 +7,11 @@ Thank you for your interest in DevBox. This guide explains how to contribute, st
 1. [What we are looking for](#what-we-are-looking-for)
 2. [Contribution standards](#contribution-standards)
 3. [Before you start](#before-you-start)
-4. [Step-by-step: your first pull request](#step-by-step-your-first-pull-request)
-5. [What happens during review](#what-happens-during-review)
-6. [Coding guidelines](#coding-guidelines)
-7. [Reporting bugs and suggesting ideas](#reporting-bugs-and-suggesting-ideas)
+4. [Contribute from your browser (no installation)](#contribute-from-your-browser-no-installation)
+5. [Step-by-step: your first pull request](#step-by-step-your-first-pull-request)
+6. [What happens during review](#what-happens-during-review)
+7. [Coding guidelines](#coding-guidelines)
+8. [Reporting bugs and suggesting ideas](#reporting-bugs-and-suggesting-ideas)
 
 ## What we are looking for
 
@@ -41,6 +42,8 @@ If you want to build a new tool or make a significant change, [open an issue](..
 
 ### Install the tools you need
 
+You can skip this if you work in GitHub Codespaces: see [Contribute from your browser](#contribute-from-your-browser-no-installation).
+
 - **Git**: <https://git-scm.com/downloads>
 - **Node.js 22.12 or newer** (includes npm): <https://nodejs.org/>. If you use a version manager such as nvm, run `nvm use` in the project folder to pick the version from `.nvmrc`.
 - **A GitHub account**: <https://github.com/signup>
@@ -53,7 +56,59 @@ node --version   # should print v22.12.0 or higher
 npm --version
 ```
 
+## Contribute from your browser (no installation)
+
+You can do everything, from editing to opening a pull request, in your browser with [GitHub Codespaces](https://docs.github.com/en/codespaces). A codespace is a ready-to-use development environment in the cloud with the right Node.js version, GitHub CLI, all dependencies and the project's editor extensions already installed, including GitHub Copilot.
+
+Codespaces and Copilot Free are free for personal GitHub accounts within monthly usage limits. Check the current limits in [GitHub's billing documentation](https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces), and stop your codespace when you finish working so it does not use your allowance.
+
+### 1. Fork and open a codespace
+
+1. On the DevBox repository page, click **Fork**, then **Create fork**.
+2. On **your fork**, click the green **Code** button, open the **Codespaces** tab and click **Create codespace on main**.
+
+You can also use the **Open in GitHub Codespaces** button in the README. If you start from the original repository, GitHub will offer to create a fork for you the first time you push.
+
+The first start takes a few minutes while dependencies are installed. When the terminal at the bottom is ready, the environment is set up.
+
+### 2. Create a branch and start the app
+
+In the terminal (menu **Terminal → New Terminal** if it is not open):
+
+```bash
+git checkout -b feat/my-change
+npm run dev
+```
+
+The app opens in a preview tab inside the editor. You can also open the **Ports** tab and click the globe icon next to port 5173 to view it in a separate browser tab. The preview updates automatically when you save a file.
+
+### 3. Use GitHub Copilot (optional)
+
+1. If you have not already, enable [Copilot Free](https://github.com/settings/copilot) on your GitHub account.
+2. In the codespace, open the **Chat** view (`Ctrl+Alt+I` on Windows and Linux, `Cmd+Ctrl+I` on macOS, or the Copilot icon in the title bar).
+3. Choose **Agent** in the mode picker at the bottom of the chat to let Copilot edit files and run commands, or **Ask** to only get answers.
+
+Before accepting Copilot's suggestions, read and test them. The [contribution standards](#contribution-standards) apply: you must understand everything you submit and mention in the pull request that you used Copilot.
+
+### 4. Check, commit and open a pull request
+
+```bash
+npm run check
+git add .
+git commit -m "Describe your change"
+git push -u origin feat/my-change
+gh pr create --web
+```
+
+`gh pr create --web` opens the pull request form with your branch selected; fill in the template and submit. You can also commit from the **Source Control** panel (the branch icon in the left sidebar).
+
+### 5. Stop the codespace
+
+When you are done, open <https://github.com/codespaces>, click **...** next to your codespace and choose **Stop codespace**. Inactive codespaces also stop automatically after a period of inactivity. Delete codespaces you no longer need to free their storage.
+
 ## Step-by-step: your first pull request
+
+These steps describe working on your own computer. If you use Codespaces, follow the section above instead.
 
 ### 1. Fork the repository
 
